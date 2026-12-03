@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.entity.Carro;
@@ -74,5 +75,34 @@ public class CarroController {
 	        return ResponseEntity.badRequest().build();
 	    }
 	}
+	
+	@GetMapping("/findByNome")
+	public ResponseEntity<List<Carro>> findByNome(@RequestParam String nome) {
+		try {
+			List<Carro> dados = this.carroService.findByNome(nome);
+			return ResponseEntity.ok(dados);
+		}catch (Exception e) {
+			return ResponseEntity.badRequest().build();
+		}
+	}
+	
+	@GetMapping("/findByMarca")
+	public ResponseEntity<List<Carro>> findByMarca(@RequestParam long idMarca) {
+		try {
+			List<Carro> dados = this.carroService.findByMarca(idMarca);
+			return ResponseEntity.ok(dados);
+		}catch (Exception e) {
+			return ResponseEntity.badRequest().build();
+		}
+	}
 
+	@GetMapping("/findAcimaAno")
+	public ResponseEntity<List<Carro>> findAcimaAno(@RequestParam int ano) {
+		try {
+			List<Carro> dados = this.carroService.findAcimaAno(ano);
+			return ResponseEntity.ok(dados);
+		}catch (Exception e) {
+			return ResponseEntity.badRequest().build();
+		}
+	}
 }
